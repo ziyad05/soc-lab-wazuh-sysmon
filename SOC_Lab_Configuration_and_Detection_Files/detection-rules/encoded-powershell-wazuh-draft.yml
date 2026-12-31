@@ -1,0 +1,32 @@
+# Transcribed Wazuh 5.0 editor draft (report section 5.2).
+# The blank ID is preserved; this is not a verified reimportable export.
+id: ''
+logsource:
+  product: soc-lab-windows
+tags:
+  - attack.execution
+  - attack.t1059.001
+falsepositives:
+  - Legitimate administrative scripts
+level: medium
+status: experimental
+enabled: true
+detection:
+  condition: Selection_1
+  Selection_1:
+    event.dataset: sysmon
+    event.code: '1'
+    process.name: powershell.exe
+    process.command_line|contains: '-EncodedCommand'
+metadata:
+  title: SOC Lab - Encoded PowerShell Execution
+  author: Ziyad Ezzaki
+  description: >
+    Detects PowerShell processes executed with the
+    EncodedCommand parameter, potentially used to
+    conceal malicious commands through Base64 encoding.
+  references:
+    - https://attack.mitre.org/techniques/T1059/001/
+  documentation: ''
+  supports:
+    - ''

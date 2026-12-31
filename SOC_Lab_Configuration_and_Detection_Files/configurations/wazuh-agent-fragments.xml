@@ -1,0 +1,15 @@
+<!-- Illustrative fragments only: merge into existing ossec.conf.
+     Do not replace the full agent configuration with this file. -->
+<ossec_config>
+  <!-- Avoid duplicating an existing Sysmon event channel. -->
+  <localfile>
+    <location>Microsoft-Windows-Sysmon/Operational</location>
+    <log_format>eventchannel</log_format>
+  </localfile>
+  <!-- Integrate into the existing syscheck block. Retain default monitored paths. -->
+  <syscheck>
+    <disabled>no</disabled>
+    <frequency>43200</frequency>
+    <directories realtime="yes" check_all="yes">C:\SOC-Lab\FIM-Test</directories>
+  </syscheck>
+</ossec_config>
